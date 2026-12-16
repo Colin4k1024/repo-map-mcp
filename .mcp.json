@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ontology-modeler": {
+      "command": "dsh-ontology-modeler",
+      "args": []
+    }
+  }
+}
