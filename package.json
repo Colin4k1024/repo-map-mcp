@@ -1,0 +1,64 @@
+{
+  "name": "@semantica/dsh-ontology-modeler",
+  "description": "DeepSeek Harness plugin that models any engineering project as an ontology (concepts, modules, relations, invariants) and generates project AGENTS.md guidance for daily development and architecture decisions.",
+  "version": "0.1.1",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "bin": {
+    "dsh-ontology-modeler": "mcp/server.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/index.d.ts",
+    "lib/engine/*.js",
+    "lib/engine/*.d.ts",
+    "cordis.patch.yml",
+    "mcp/server.mjs",
+    "mcp/README.md",
+    "mcp/codex-config.toml.example",
+    ".mcp.json.example",
+    "docs/USER-GUIDE.zh.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "ontology",
+    "ontology-modeler",
+    "code-graph",
+    "architecture",
+    "agentsmd",
+    "mcp",
+    "deepseek-harness",
+    "knowledge-graph"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.6.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Colin4k1024/repo-map-mcp.git"
+  }
+}

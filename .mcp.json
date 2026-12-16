@@ -1,8 +1,8 @@
 {
   "mcpServers": {
     "ontology-modeler": {
-      "command": "dsh-ontology-modeler",
-      "args": []
+      "command": "node",
+      "args": ["mcp/server.mjs"]
     }
   }
 }

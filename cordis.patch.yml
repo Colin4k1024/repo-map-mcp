@@ -1,0 +1,55 @@
+# Ontology modeler bundle patch. Applied as ONE insert over the active profile,
+# after the base bundle layers. Rows are addressed by id by later layers (the
+# user's profile cordis.patch.yml), so keep ids stable.
+
+- insert:
+    - id: ontology-modeler
+      name: '@semantica/dsh-ontology-modeler'
+      config:
+        # Directory (relative to the modeled project root) holding the canonical
+        # ontology model and derived assets.
+        ontologyDir: '.ontology'
+        # Canonical model filename inside ontologyDir.
+        modelFile: 'ontology.json'
+        # Default project-relative path for compact guidance. Full goes next to the model.
+        agentsmdPath: 'AGENTS.md'
+        # Opaque ids embedded in the model for this project (e.g. "semantica").
+        # Empty uses the project directory name.
+        namespace: ''
+        # Extraction safety caps; a large monorepo still models, just as its top
+        # N most relevant files.
+        maxFiles: 4000
+        maxFileBytes: 262144
+        # Path patterns to skip while walking the project.
+        ignorePatterns:
+          - node_modules
+          - .git
+          - .svn
+          - .hg
+          - __pycache__
+          - .venv
+          - venv
+          - dist
+          - build
+          - out
+          - target
+          - .next
+          - .nuxt
+          - coverage
+          - '.idea'
+          - '.vscode'
+          # binary / generated artifacts
+          - '*.min.js'
+          - '*.map'
+          - '*.lock'
+          - '*.png'
+          - '*.jpg'
+          - '*.jpeg'
+          - '*.gif'
+          - '*.pdf'
+          - '*.zip'
+          - '*.ttf'
+          - '*.woff'
+          - '*.woff2'
+        # Reserved for a future bridge; the current extractor is deterministic.
+        semanticaCommand: ''

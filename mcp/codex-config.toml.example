@@ -1,0 +1,4 @@
+# Add this section to ~/.codex/config.toml, keeping the rest of the file.
+[mcp_servers.ontology-modeler]
+command = "node"
+args = ["/absolute/path/to/repo-map-mcp/mcp/server.mjs"]
